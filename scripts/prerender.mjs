@@ -404,10 +404,19 @@ ${posts ? `<p>Latest articles:</p><ul>${posts}</ul>` : ''}
 </footer>`;
 }
 
-function pageShell(data, inner) {
+// Homepage first paint: show the real hero banner + name straight from the HTML (no JS needed),
+// matching the React header layout, instead of a blank spinner. This gives visitors instant
+// content and lets Google measure Largest Contentful Paint. React replaces it on mount.
+function bootHero(heroUrl, data) {
+  const name = esc(data.business?.businessName || SITE_NAME);
+  return `<div class="boot-hero" aria-hidden="true"><img src="${esc(heroUrl)}" alt="" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" width="1200" height="600" style="display:block;width:100%;height:208px;object-fit:cover;background:#111827"><div style="text-align:center;padding:52px 16px 16px;font-family:system-ui,sans-serif"><div style="font-size:22px;font-weight:700;color:#111827">${name}</div><div style="font-size:14px;color:#6b7280;margin-top:4px">Professional Spa &amp; Massage in Banani, Dhaka</div></div></div>`;
+}
+
+function pageShell(data, inner, heroUrl = '') {
   // The text shell is for crawlers/no-JS readers: keep it in the DOM but visually hidden so visitors
   // see a clean loader (not raw text) until the app renders. React replaces all of this on mount.
-  return `<div class="boot-loader" aria-hidden="true"></div><div style="${VISUALLY_HIDDEN}"><div style="${WRAP}">${navHtml(data)}<main>${inner}</main>${footerHtml(data)}</div></div>`;
+  const boot = heroUrl ? bootHero(heroUrl, data) : '<div class="boot-loader" aria-hidden="true"></div>';
+  return `${boot}<div style="${VISUALLY_HIDDEN}"><div style="${WRAP}">${navHtml(data)}<main>${inner}</main>${footerHtml(data)}</div></div>`;
 }
 
 // Banani is where the spa is; other areas are "near" pages (we do not claim a branch there).
@@ -492,8 +501,10 @@ function renderPage(template, { title, description, path: p, image, type = 'webs
     /<script type="application\/ld\+json" id="euro-spa-local-business-schema">[\s\S]*?<\/script>/,
     `<script type="application/ld+json" id="euro-spa-local-business-schema">${biz}</script>`
   );
+  let bootHeroUrl = '';
   if (p === '/' && data.heroImage) {
     const hero = optimizedHeroUrl(data.heroImage);
+    bootHeroUrl = hero;
     if (hero) {
       html = html.replace('</head>', `    <script>window.__HERO_IMAGE__=${JSON.stringify(data.heroImage).replace(/</g, '\\u003c')};</script>\n  </head>`);
       html = html.replace('</head>', `    <link rel="preload" as="image" href="${esc(hero)}" fetchpriority="high" referrerpolicy="no-referrer" />\n  </head>`);
@@ -506,7 +517,7 @@ function renderPage(template, { title, description, path: p, image, type = 'webs
     );
   }
   html = html.replace('</head>', `    ${BOOT_CSS}\n  </head>`);
-  html = html.replace(/<div id="root"><\/div>/, `<div id="root">${pageShell(data, body)}</div>`);
+  html = html.replace(/<div id="root"><\/div>/, `<div id="root">${pageShell(data, body, bootHeroUrl)}</div>`);
   return html;
 }
 
