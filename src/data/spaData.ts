@@ -70,7 +70,7 @@ export const SERVICES_DATA: Service[] = [
     durationRange: "30 / 60 / 90 Minutes",
     shortDescription: "A calming aroma body massage designed to relax the body and create a soothing spa experience.",
     fullDescription: "A relaxing aroma body massage combining soothing massage techniques with aromatic oils for a peaceful and refreshing experience.",
-    image: "/photos/Image Aug.png",
+    image: "/photos/Image_Aug.webp",
     priceOptions: [
       { duration: "30 Minutes", price: "BDT 3,500", amount: 3500 },
       { duration: "60 Minutes", price: "BDT 5,500", amount: 5500 },
@@ -344,7 +344,7 @@ export const USER_PROVIDED_PHOTOS: PhotoItem[] = [
     id: "user-photo-image-aug",
     title: "Euro Spa Center - Therapy Preparation & Setup",
     category: "Facilities",
-    image: "/photos/Image Aug.png",
+    image: "/photos/Image_Aug.webp",
     fallbackImage: "https://images.fresha.com/locations/location-profile-images/3078419/6606376/6c4d7161-b109-48b1-a18b-a0229c27e418-EuroSpaCenter-BD-DhakaDivision-Dhaka-Gulshan-Fresha.jpg?class=venue-gallery-large",
     caption: "Therapist prepares massage table at Euro Spa Center, creating a clean and calm ambiance."
   },
@@ -352,7 +352,7 @@ export const USER_PROVIDED_PHOTOS: PhotoItem[] = [
     id: "user-photo-euroo",
     title: "Euro Spa Center - Twin Therapy Suite",
     category: "Rooms",
-    image: "/photos/euroo.png",
+    image: "/photos/euroo.webp",
     fallbackImage: "https://images.fresha.com/locations/location-profile-images/3078419/6606368/87e75dff-9ad8-4d19-9ff1-2226a94ec0c6-EuroSpaCenter-BD-DhakaDivision-Dhaka-Gulshan-Fresha.jpg?class=venue-gallery-large",
     caption: "Relaxing two-bed room with white sheets and cyan runners in a purple ambient room."
   },
@@ -360,7 +360,7 @@ export const USER_PROVIDED_PHOTOS: PhotoItem[] = [
     id: "user-photo-euroo11",
     title: "Euro Spa Center - Ornate Golden VIP Suite",
     category: "Rooms",
-    image: "/photos/euroo11.png",
+    image: "/photos/euroo11.webp",
     fallbackImage: "https://images.fresha.com/locations/location-profile-images/3078419/6606369/08671ee0-a030-4fb2-98b6-ad2c4e69f7a2-EuroSpaCenter-BD-DhakaDivision-Dhaka-Gulshan-Fresha.jpg?class=venue-gallery-large",
     caption: "Tranquil massage room with cozy bed, ornate golden wallpaper, and patterned runner."
   },
@@ -368,7 +368,7 @@ export const USER_PROVIDED_PHOTOS: PhotoItem[] = [
     id: "user-photo-euros",
     title: "Euro Spa Center - Twin Massage Beds & Seating",
     category: "Rooms",
-    image: "/photos/euros.png",
+    image: "/photos/euros.webp",
     fallbackImage: "https://images.fresha.com/locations/location-profile-images/3078419/6606372/b031a51d-f965-442f-91ed-7926b5d56992-EuroSpaCenter-BD-DhakaDivision-Dhaka-Gulshan-Fresha.jpg?class=venue-gallery-large",
     caption: "Cozy spa room with two massage beds and armchairs at Euro Spa Center, Banani."
   },
@@ -376,7 +376,7 @@ export const USER_PROVIDED_PHOTOS: PhotoItem[] = [
     id: "user-photo-3r333",
     title: "Euro Spa Center - Serene Haven Spa Room",
     category: "Rooms",
-    image: "/photos/3r333.png",
+    image: "/photos/3r333.webp",
     fallbackImage: "https://images.fresha.com/locations/location-profile-images/3078419/6606371/e8f6836a-ddd0-4280-b380-fc92a093ddde-EuroSpaCenter-BD-DhakaDivision-Dhaka-Gulshan-Fresha.jpg?class=venue-gallery-large",
     caption: "Tranquil therapy room with comfortable bed, ideal for relaxation at Euro Spa Center."
   }
