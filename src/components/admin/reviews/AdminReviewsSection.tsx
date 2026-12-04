@@ -56,7 +56,8 @@ export function AdminReviewsSection({ currentUser }: AdminReviewsSectionProps) {
     comment: '',
     serviceTag: 'Swedish Massage',
     status: 'approved' as ReviewStatus,
-    adminResponse: ''
+    adminResponse: '',
+    dateString: ''
   });
   const [isSavingEdit, setIsSavingEdit] = useState(false);
   const [isSeeding, setIsSeeding] = useState(false);
@@ -148,7 +149,8 @@ export function AdminReviewsSection({ currentUser }: AdminReviewsSectionProps) {
       comment: review.comment || '',
       serviceTag: review.serviceTag || 'Swedish Massage',
       status: review.status || 'approved',
-      adminResponse: review.adminResponse || ''
+      adminResponse: review.adminResponse || '',
+      dateString: review.dateString || ''
     });
   };
 
@@ -162,7 +164,8 @@ export function AdminReviewsSection({ currentUser }: AdminReviewsSectionProps) {
       comment: '',
       serviceTag: 'Swedish Massage',
       status: 'approved',
-      adminResponse: ''
+      adminResponse: '',
+      dateString: ''
     });
   };
 
@@ -184,6 +187,7 @@ export function AdminReviewsSection({ currentUser }: AdminReviewsSectionProps) {
           serviceTag: editForm.serviceTag.trim(),
           status: editForm.status,
           adminResponse: editForm.adminResponse.trim(),
+          dateString: editForm.dateString.trim() || undefined,
           verified: true
         });
         showNotification('New review added successfully');
@@ -195,7 +199,8 @@ export function AdminReviewsSection({ currentUser }: AdminReviewsSectionProps) {
           comment: editForm.comment.trim(),
           serviceTag: editForm.serviceTag.trim(),
           status: editForm.status,
-          adminResponse: editForm.adminResponse.trim()
+          adminResponse: editForm.adminResponse.trim(),
+          ...(editForm.dateString.trim() ? { dateString: editForm.dateString.trim() } : {})
         });
         showNotification('Review updated successfully');
       }
@@ -689,6 +694,19 @@ export function AdminReviewsSection({ currentUser }: AdminReviewsSectionProps) {
                     <option value="hidden">Hidden (Moderated)</option>
                   </select>
                 </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Review Date (as shown on Google, e.g. Jun 2026)
+                </label>
+                <input
+                  type="text"
+                  value={editForm.dateString}
+                  onChange={(e) => setEditForm(prev => ({ ...prev, dateString: e.target.value }))}
+                  placeholder="e.g. Jun 2026"
+                  className="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
               </div>
 
               <div>
