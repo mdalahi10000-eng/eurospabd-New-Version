@@ -34,62 +34,23 @@ export function LocationContactSection({
           </h2>
 
           <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden p-3.5 shadow-xs">
-            {/* Map Preview Graphic */}
-            <div
-              onClick={onDirectionsClick}
-              className="relative h-36 w-full rounded-xl overflow-hidden bg-gray-100 cursor-pointer group border border-gray-200/80"
-            >
-              <div className="absolute inset-0 opacity-30 bg-[radial-gradient(#94a3b8_1px,transparent_1px)] [background-size:16px_16px]" />
-
-              {/* Decorative street grid lines */}
-              <svg
-                className="absolute inset-0 w-full h-full stroke-gray-300 fill-none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M-20 40 Q 120 70 300 30 T 600 60"
-                  strokeWidth="4"
-                  stroke="#d5ded7"
-                />
-                <path
-                  d="M40 -20 L 80 180"
-                  strokeWidth="3"
-                  stroke="#d5ded7"
-                />
-                <path
-                  d="M220 -20 L 190 180"
-                  strokeWidth="3"
-                  stroke="#d5ded7"
-                />
-                <path
-                  d="M-10 110 L 400 110"
-                  strokeWidth="2.5"
-                  stroke="#cbd5e1"
-                />
-              </svg>
-
-              {/* Pin Pill Label */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 bg-white/95 px-3 py-1.5 rounded-full shadow-md border border-gray-200 group-hover:scale-105 transition-transform">
-                <div className="w-3.5 h-3.5 rounded-full bg-red-600 ring-4 ring-red-100 flex items-center justify-center shrink-0">
-                  <div className="w-1.5 h-1.5 rounded-full bg-white" />
-                </div>
-
-                <div className="text-left">
-                  <p className="text-xs font-bold text-gray-900 leading-tight">
-                    {name}
-                  </p>
-
-                  <p className="text-[11px] text-gray-500 font-medium leading-tight">
-                    {locationLabel}
-                  </p>
-                </div>
-              </div>
-
-              {/* Tap to expand overlay */}
-              <div className="absolute bottom-2 right-2 bg-gray-900/75 text-white text-[10px] font-medium px-2 py-0.5 rounded-md backdrop-blur-xs">
-                Tap to explore
-              </div>
+            {/* Embedded Google Map (real map helps local SEO and visitors) */}
+            <div className="relative h-56 w-full rounded-xl overflow-hidden bg-gray-100 border border-gray-200/80">
+              <iframe
+                title="Google Map: Euro Spa Center, 73 Road No. 6, Banani, Dhaka"
+                src="https://maps.google.com/maps?q=Euro+Spa+Center,+73+Road+No.+6,+Banani,+Dhaka+1213&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                className="w-full h-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
+
+            <address className="not-italic mt-3 text-xs sm:text-sm text-gray-700">
+              <span className="font-bold text-gray-900">{name}</span>
+              <br />
+              {locationLabel}
+            </address>
 
             {/* Get Directions Button */}
             <button
