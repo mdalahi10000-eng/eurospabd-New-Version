@@ -23,7 +23,7 @@ export const INITIAL_FAQS: Omit<FAQItem, 'createdAt' | 'updatedAt'>[] = [
   {
     id: 'faq-3',
     question: 'What types of massage therapy do you offer?',
-    answer: 'We specialize in Dry Massage, Relaxing Oil Massage, Swedish Massage, Deep Tissue Therapy, Aromatherapy, Hot Stone Massage, Four-Hand Synchronized Massage, and specialized Herbal Body Scrubs.',
+    answer: 'We offer Dry Massage, Oil Massage, Swedish Massage, Deep Tissue Massage, Aromatherapy Massage, Hot Stone Massage and general Massage Therapy, in 30, 60 and 90 minute sessions.',
     category: 'Services',
     displayOrder: 3,
     status: 'active'
