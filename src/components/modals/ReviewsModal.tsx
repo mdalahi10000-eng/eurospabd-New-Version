@@ -314,8 +314,6 @@ export function ReviewsModal({
                       <option>Deep Tissue Massage</option>
                       <option>Aromatherapy Massage</option>
                       <option>Hot Stone Massage</option>
-                      <option>Thai Herbal Compress Therapy</option>
-                      <option>Foot Reflexology & Botanical Scrub</option>
                       <option>Dry Massage</option>
                       <option>Oil Massage</option>
                       <option>Aroma Body Massage</option>

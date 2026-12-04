@@ -18,7 +18,7 @@ export const DEFAULT_REGULAR_HOURS: RegularHours = {
 export const DEFAULT_BUSINESS_INFO: BusinessInfo = {
   businessName: SPA_INFO.name || 'Euro Spa Center',
   tagline: SPA_INFO.tagline || 'Relax • Refresh • Rejuvenate',
-  description: SPA_INFO.description || 'Euro Spa Center is a premium spa and wellness center located in Banani, Dhaka. We offer professional Swedish Massage, Deep Tissue Massage, Aromatherapy, Hot Stone Massage, Body Scrub, and complete wellness therapy. Experience relaxation in a peaceful, hygienic, and luxurious environment with certified therapists.',
+  description: SPA_INFO.description || 'Euro Spa Center is a premium spa and wellness center located in Banani, Dhaka. We offer professional Swedish Massage, Deep Tissue Massage, Aromatherapy Massage, Hot Stone Massage, Oil Massage and Dry Massage. Experience relaxation in a peaceful, hygienic, and luxurious environment with certified therapists.',
   primaryCategory: 'DaySpa',
   secondaryCategories: [
     'HealthAndBeautyBusiness',
@@ -147,7 +147,7 @@ export const DEFAULT_SERVICE_AREAS: Omit<ServiceArea, 'id'>[] = [
     shortDescription:
       'Euro Spa Center offers professional spa, massage, and wellness treatments for clients across Dhaka from our Banani location.',
     content:
-      'Euro Spa Center is a professional spa and wellness center located at 73 Road No. 6, Banani, Dhaka 1213. We welcome clients from across Dhaka looking for professional Swedish Massage, Deep Tissue Massage, Aromatherapy, Hot Stone Massage, Body Scrub, and other wellness treatments. Our Banani center provides a clean, comfortable, and relaxing environment, with appointments available daily from 10:00 AM to 10:00 PM. Contact Euro Spa Center to book a session or learn more about our available treatments.',
+      'Euro Spa Center is a professional spa and wellness center located at 73 Road No. 6, Banani, Dhaka 1213. We welcome clients from across Dhaka looking for professional Swedish Massage, Deep Tissue Massage, Aromatherapy Massage, Hot Stone Massage, Oil Massage and Dry Massage. Our Banani center provides a clean, comfortable, and relaxing environment, with appointments available daily from 10:00 AM to 10:00 PM. Contact Euro Spa Center to book a session or learn more about our available treatments.',
     status: 'active',
     seoTitle: 'Spa & Massage in Dhaka | Euro Spa Center',
     metaDescription:

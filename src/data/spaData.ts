@@ -23,7 +23,7 @@ whatsappFormatted: "+880 1328-253172",
     lat: 23.7931511,
     lng: 90.4030721
   },
-  description: "Euro Spa Center is a premium spa and wellness center located in Banani, Dhaka. We offer professional Swedish Massage, Deep Tissue Massage, Aromatherapy, Hot Stone Massage, Body Scrub, and complete wellness therapy. Experience relaxation in a peaceful, hygienic, and luxurious environment with certified therapists."
+  description: "Euro Spa Center is a premium spa and wellness center located in Banani, Dhaka. We offer professional Swedish Massage, Deep Tissue Massage, Aromatherapy Massage, Hot Stone Massage, Oil Massage and Dry Massage. Experience relaxation in a peaceful, hygienic, and luxurious environment with certified therapists."
 };
 
 export const SERVICES_DATA: Service[] = [

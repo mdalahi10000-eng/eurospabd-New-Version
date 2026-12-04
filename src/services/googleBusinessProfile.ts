@@ -43,13 +43,25 @@ export function sanitizePhotos(photos?: PhotoItem[]): PhotoItem[] {
   return [...userPhotos, ...additionalGbpPhotos];
 }
 
+/**
+ * Reviews, rating and review count always come from the real Google data kept
+ * in spaData.ts. Older rows in the google_business_sync table still hold demo
+ * reviews, so those fields are never taken from stored data.
+ */
+function withRealReviewData(data: SyncedGoogleData): SyncedGoogleData {
+  return {
+    ...data,
+    rating: SPA_INFO.rating,
+    reviewsCount: SPA_INFO.reviewsCount,
+    reviews: INITIAL_REVIEWS,
+    photos: sanitizePhotos(data.photos)
+  };
+}
+
 export function getInitialGoogleBusinessSync(): SyncedGoogleData | null {
   const cached = getCachedData<SyncedGoogleData>(CACHE_KEYS.GOOGLE_SYNC);
   if (cached) {
-    return {
-      ...cached,
-      photos: sanitizePhotos(cached.photos)
-    };
+    return withRealReviewData(cached);
   }
   return {
     businessName: SPA_INFO.name,
@@ -142,8 +154,7 @@ export function subscribeToGoogleBusinessSync(callback: (data: SyncedGoogleData 
       .maybeSingle()
       .then(({ data, error }: any) => {
         if (!error && data?.sync_summary) {
-          const syncData = data.sync_summary as SyncedGoogleData;
-          syncData.photos = sanitizePhotos(syncData.photos);
+          const syncData = withRealReviewData(data.sync_summary as SyncedGoogleData);
           setCachedData(CACHE_KEYS.GOOGLE_SYNC, syncData);
           callback(syncData);
         } else {
@@ -159,8 +170,7 @@ export function subscribeToGoogleBusinessSync(callback: (data: SyncedGoogleData 
         .maybeSingle();
 
       if (data?.sync_summary) {
-        const syncData = data.sync_summary as SyncedGoogleData;
-        syncData.photos = sanitizePhotos(syncData.photos);
+        const syncData = withRealReviewData(data.sync_summary as SyncedGoogleData);
         setCachedData(CACHE_KEYS.GOOGLE_SYNC, syncData);
         callback(syncData);
       }

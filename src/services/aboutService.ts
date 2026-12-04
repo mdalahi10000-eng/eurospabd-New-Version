@@ -30,7 +30,7 @@ export interface AboutContent {
 export const DEFAULT_ABOUT_CONTENT: AboutContent = {
   heading: `About ${SPA_INFO.name || 'Euro Spa Center'}`,
   subheading: 'Banani’s Premier Luxury Wellness & Massage Sanctuary',
-  description: SPA_INFO.description || 'Euro Spa Center is a premier wellness sanctuary situated in Banani, Dhaka. We offer specialized massage therapies, body scrubs, sauna experiences, and holistic wellness treatments delivered by certified and discreet therapists.',
+  description: SPA_INFO.description || 'Euro Spa Center is a premier wellness sanctuary situated in Banani, Dhaka. We offer Swedish, Deep Tissue, Aromatherapy, Hot Stone, Oil and Dry Massage in clean, private treatment rooms.',
   secondaryText: 'Step into a calm, clean, and private atmosphere crafted for complete physical renewal and mental peace. We adhere to the highest hygiene benchmarks with single-use sanitization, premium essential aromatherapy oils, and individual VIP suites.',
   featuredImage: 'https://lh3.googleusercontent.com/geougc/AF1QipPLNOXvJcErsUyF-6Jorv4EaoC6kDl3WaDnpL6W=w800-h450-k-no',
   featuredImageAlt: 'Euro Spa Center Interior & Ambience',
